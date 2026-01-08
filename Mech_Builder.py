@@ -389,13 +389,30 @@ full_mech_palette = {
     "Arm Shoulder R": [ [147, 118, 123], [103, 88, 85], [78, 55, 72], [44, 39, 47], [226, 103, 38]],
 }
 
-
 bloodhound_palette = {
     "Leg": [            [83, 69, 34], [27, 27, 27], [58, 29, 29], [17, 17, 17], [226, 103, 38]],
     "Torso": [          [115, 95, 48], [81, 40, 40], [37, 37, 37], [23, 23, 23], [226, 103, 38]],
     "Head": [           [141, 117, 58], [45, 45, 45], [99, 50, 50], [29, 29, 29], [249, 113, 42]],
     "Arm L": [          [128, 106, 53], [41, 41, 41], [90, 45, 45], [26, 26, 26], [226, 103, 38]],
     "Arm R": [          [128, 106, 53], [41, 41, 41], [90, 45, 45], [26, 26, 26], [226, 103, 38]],
+
+    "Wpn L": [          [96, 96, 96], [48, 48, 48], [32, 32, 32], [16, 16, 16], [249, 113, 42]],
+
+    "Wpn R": [          [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
+
+    "Shoulder L": [     [96, 96, 96], [48, 48, 48], [32, 32, 32], [16, 16, 16], [226, 103, 38]],
+    "Shoulder R": [     [141, 117, 58], [99, 50, 50], [45, 45, 45], [29, 29, 29], [249, 113, 42]],
+
+    "Arm Shoulder L": [ [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    "Arm Shoulder R": [ [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
+}
+
+rigel_palette = {
+    "Leg": [            [83, 69, 34], [27, 27, 27], [58, 29, 29], [17, 17, 17], [226, 103, 38]],
+    "Torso": [          [115, 95, 48], [81, 40, 40], [37, 37, 37], [23, 23, 23], [226, 103, 38]],
+    "Head": [           [141, 117, 58], [45, 45, 45], [99, 50, 50], [29, 29, 29], [249, 113, 42]],
+    "Arm L": [          [133, 118, 59], [103, 81, 59], [116, 95, 67], [26, 26, 26], [226, 103, 38]],
+    "Arm R": [          [133, 118, 59], [103, 81, 59], [116, 95, 67], [26, 26, 26], [226, 103, 38]],
 
     "Wpn L": [          [96, 96, 96], [48, 48, 48], [32, 32, 32], [16, 16, 16], [249, 113, 42]],
 
@@ -525,7 +542,7 @@ class Mech:
             mech_surface.blit(layer_surf,
                               (self.pos[0] - layer_surf.get_width() // 2,
                                self.pos[1] - layer_surf.get_height() // 2 - HEIGHT_DIFF * draw_height
-                               * (1 +math.sin(t/20))
+                               # * (1 +math.sin(t/20)) # Bouncy mode
                                ))
 
         mech_surface = pg.transform.scale_by(mech_surface, 2.5)
@@ -540,15 +557,16 @@ def fucks(fps=60):
     [
         # {"Type": "Leg", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/LT-Fitch.png'), 65)},
         # {"Type": "Leg", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/LQ-Forbes.png'), 65)},
-        {"Type": "Leg", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/LB-Mantle.png'), 26)},
+        # {"Type": "Leg", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/LB-Mantle.png'), 26)},
         # {"Type": "Leg", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/LQ-Igneous.png'), 85)},
+        {"Type": "Leg", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/LR-Orion.png'), 26)},
 
-        {"Type": "Torso", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/TO-Igneous.png'), 26)},
-        # {"Type": "Torso", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/TO-Orion.png'), 64)},
+        # {"Type": "Torso", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/TO-Igneous.png'), 26)},
+        {"Type": "Torso", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/TO-Orion.png'), 64)},
         # {"Type": "Torso", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/TO-Forbes.png'), 49)},
 
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Bedrock.png'), 13)},
-        {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Igneous.png'), 12)},
+        # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Igneous.png'), 12)},
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Sediment.png'), 10)},
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Mantle.png'), 12)},
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Knipp.png'), 12)},
@@ -570,27 +588,29 @@ def fucks(fps=60):
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Forbes.png'), 10)},
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Fitzinger.png'), 9)},
         # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Fitch.png'), 13)},
-        # {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Orion.png'), 17)},
+        {"Type": "Head", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HD-Orion.png'), 17)},
 
-        {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AM-Igneous.png', 31)},
+        # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AM-Igneous.png', 31)},
         # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AM-Paio.png', 30)},
         # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AM-Kocc Barma.png', 31)},
         # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AM-Orion.png', 27)},
+
+        {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AM-Rigel.png', 10)},
 
         # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AW-RL-Brauer.png', 32)},
         # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AW-GT-Lopolith.png', 64)},
         # {"Type": "Arm L", "Sprite": invert_sprite_stack('Sprites/Mech parts/AW-BL-Fall.png', 15)},
 
-        # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AM-Orion.png'), 27)},
+        {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AM-Orion.png'), 27)},
         # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AM-Igneous.png'), 31)},
         # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AM-Paio.png'), 30)},
         # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AM-Kocc Barma.png'), 31)},
 
         # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AW-RL-Brauer.png'), 32)},
-        {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AW-GT-Lopolith.png'), 64)},
+        # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AW-GT-Lopolith.png'), 64)},
         # {"Type": "Arm R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/AW-BL-Fall.png'), 15)},
 
-        {"Type": "Wpn L", "Sprite": invert_sprite_stack('Sprites/Mech parts/BL-Magma.png', 20)},
+        # {"Type": "Wpn L", "Sprite": invert_sprite_stack('Sprites/Mech parts/BL-Magma.png', 20)},
         # {"Type": "Wpn R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/HG-Oken.png'), 14)},
         # {"Type": "Wpn R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/BL-Magma.png'), 20)},
 
@@ -601,13 +621,14 @@ def fucks(fps=60):
         # {"Type": "Arm Shoulder R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/ML-Hadean.png'), 15)},
 
         # {"Type": "Shoulder L", "Sprite": invert_sprite_stack('Sprites/Mech parts/ML-Hadean.png', 15)},
-        {"Type": "Shoulder L", "Sprite": invert_sprite_stack('Sprites/Mech parts/CA-.png', 10)},
+        # {"Type": "Shoulder L", "Sprite": invert_sprite_stack('Sprites/Mech parts/CA-.png', 10)},
 
         # {"Type": "Shoulder R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/CA-.png'), 10)},
-        {"Type": "Shoulder R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/ML-Hadean.png'), 15)},
+        # {"Type": "Shoulder R", "Sprite": get_sprite_stack_list(get_image('Sprites/Mech parts/ML-Hadean.png'), 15)},
     ],
         # full_mech_palette,
-        bloodhound_palette
+        # bloodhound_palette
+        rigel_palette
         # default_palette,
     )
     delta_time = 0
